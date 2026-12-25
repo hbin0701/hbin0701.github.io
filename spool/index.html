@@ -20,7 +20,7 @@
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="icons/Spool.png" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=hour" />
   </head>
   <body>
     <a class="skip" href="#features" data-t="Features|기능 소개">Features</a>
@@ -52,9 +52,9 @@
             <em data-t="your time goes.|썼는지 한눈에.">your time goes.</em>
           </h1>
           <p
-            data-t="Spool automatically tracks time by activity as you move between Chrome tabs and Mac apps.|Chrome 탭과 Mac 앱을 오갈 때마다 Spool이 활동별로 시간을 자동으로 기록해요."
+            data-t="Spool automatically tracks your time by activity across Mac apps and Chrome tabs.|Mac 앱과 Chrome 탭을 오갈 때마다 Spool이 활동별로 시간을 기록해요."
           >
-            Spool automatically tracks time by activity as you move between Chrome tabs and Mac apps.
+            Spool automatically tracks your time by activity across Mac apps and Chrome tabs.
           </p>
           <div class="actions">
             <button class="play" data-play>
@@ -115,7 +115,25 @@
                 ><button id="assign"><i data-i="assign"></i><span data-t="Assign|분류">Assign</span></button>
               </div>
             </div>
-            <div id="hint" role="status"></div>
+            <div id="hint" role="status" class="sr"></div>
+          </div>
+          <div
+            class="samples"
+            role="group"
+            data-a="Try switching between sample tabs and apps|예시 탭과 앱 전환하기"
+          >
+            <span data-t="Try switching|전환해 보기">Try switching</span>
+            <div class="switches">
+              <button data-sample="0" aria-pressed="true">
+                <i data-i="book"></i><span data-t="Lecture|강의">Lecture</span>
+              </button>
+              <button data-sample="3" aria-pressed="false">
+                <i data-i="sun"></i><span data-t="Kyoto|교토">Kyoto</span>
+              </button>
+              <button data-sample="1" aria-pressed="false">
+                <i data-i="code"></i><span data-t="Editor|편집기">Editor</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -127,23 +145,29 @@
           <div class="wrap scene">
             <div class="narrative">
               <div class="chapters" role="group" data-a="Tour chapters|둘러보기">
-                <button data-page="0" aria-pressed="true" data-a="Study|공부">01</button>
-                <button data-page="1" aria-pressed="false" data-a="Break|휴식">02</button>
-                <button data-page="2" aria-pressed="false" data-a="Day recap|하루 돌아보기">03</button>
+                <button data-page="0" aria-pressed="true" data-a="Study|공부">
+                  <small>01</small><span data-t="Study|공부">Study</span>
+                </button>
+                <button data-page="1" aria-pressed="false" data-a="Break|휴식">
+                  <small>02</small><span data-t="Break|휴식">Break</span>
+                </button>
+                <button data-page="2" aria-pressed="false" data-a="Day recap|하루 돌아보기">
+                  <small>03</small><span data-t="Recap|돌아보기">Recap</span>
+                </button>
               </div>
               <div class="copy">
                 <div>
                   <h3>
-                    <span data-t="One tab.|같은 탭에서">One tab.</span><br /><em
-                      data-t="Two activities.|다른 활동을."
+                    <span data-t="One tab.|탭은 하나,">One tab.</span><br /><em
+                      data-t="Two activities.|활동은 두 가지."
                       >Two activities.</em
                     >
                   </h3>
                   <p
-                    data-t="Open your lecture and Spool starts counting study time. Switch videos in the same tab and watch what happens.|강의를 열면 공부 시간이 쌓여요. 같은 탭에서 다른 영상을 틀면 어떻게 될까요?"
+                    data-t="At 10:00, you start a lecture. Spool counts it as study time. Then you switch videos in the same tab.|오전 10시, 강의를 틀면 공부 시간이 쌓여요. 같은 탭에서 다른 영상으로 바꾸면 어떻게 될까요?"
                   >
-                    Open your lecture and Spool starts counting study time. Switch videos in the same tab and
-                    watch what happens.
+                    At 10:00, you start a lecture. Spool counts it as study time. Then you switch videos in
+                    the same tab.
                   </p>
                 </div>
                 <div>
@@ -154,10 +178,10 @@
                     >
                   </h3>
                   <p
-                    data-t="The travel video counts as a break. Go back to the lecture and Spool remembers where it belongs.|산책 영상을 보는 동안은 휴식으로 기록해요. 강의로 돌아가면 다시 공부 시간이 쌓여요."
+                    data-t="At 10:20, you take a walk through Kyoto on YouTube. Spool switches to Break, then back to Study when you return.|10시 20분, 교토 산책 영상을 보는 동안은 휴식으로 기록해요. 강의로 돌아가면 다시 공부 시간이 쌓여요."
                   >
-                    The travel video counts as a break. Go back to the lecture and Spool remembers where it
-                    belongs.
+                    At 10:20, you take a walk through Kyoto on YouTube. Spool switches to Break, then back to
+                    Study when you return.
                   </p>
                 </div>
                 <div>
@@ -168,10 +192,10 @@
                     >
                   </h3>
                   <p
-                    data-t="Open Day recap to see when you switched activities. Pick an hour to find the tabs and apps behind each change.|하루 돌아보기에서 활동이 바뀐 순간을 찾아보세요. 시간대를 고르면 어떤 탭과 앱을 오갔는지 볼 수 있어요."
+                    data-t="You studied for 47 minutes and took a 13‑minute break. Open any hour in Day recap to see the tabs behind it.|한 시간 동안 공부한 시간은 47분, 쉬는 시간은 13분이었어요. 하루 돌아보기에서 시간대를 누르면 어떤 탭을 봤는지도 알 수 있어요."
                   >
-                    Open Day recap to see when you switched activities. Pick an hour to find the tabs and apps
-                    behind each change.
+                    You studied for 47 minutes and took a 13‑minute break. Open any hour in Day recap to see
+                    the tabs behind it.
                   </p>
                 </div>
               </div>
@@ -192,11 +216,12 @@
                 </div>
                 <div class="badge">
                   <i></i><span data-t="Study|공부">Study</span><span data-t="Break|휴식">Break</span
-                  ><time>14:58</time>
+                  ><time>19:58</time>
                 </div>
               </div>
               <div class="recap">
                 <svg class="dial" viewBox="0 0 400 400"></svg>
+                <span class="recap-time">10:00 – 10:20</span>
                 <strong data-t="Study|공부">Study</strong><strong data-t="Break|휴식">Break</strong>
               </div>
             </div>
@@ -357,37 +382,83 @@
     <section class="closing wrap">
       <img width="76" src="assets/coil.svg" alt="" />
       <h2 data-t="See where your time goes.|어디에 시간을 썼는지 한눈에.">See where your time goes.</h2>
-      <button data-play class="play">
-        <i data-i="play"></i><span data-t="Watch demo|영상 보기">Watch demo</span><small>1:00</small>
-      </button>
-      <a class="under" href="#install" data-t="Get the Mac beta ↑|Mac용 베타 받기 ↑">Get the Mac beta ↑</a>
+      <div class="actions">
+        <a class="play" href="#install"
+          ><i data-i="download"></i><span data-t="Get the Mac beta|Mac용 베타 받기">Get the Mac beta</span></a
+        >
+        <button data-play class="under">
+          <i data-i="play"></i><span data-t="Watch demo|영상 보기">Watch demo</span>
+        </button>
+      </div>
     </section>
     <footer>
       <div class="wrap">
         <a href="#top" class="brand"><img src="assets/coil.svg" alt="" />Spool</a
-        ><a href="Spool-Demo.mp4" download
+        ><a href="Spool-Demo.mp4?v=hour" download
           ><span data-t="Download demo|영상 다운로드">Download demo</span> <i data-i="download"></i
         ></a>
       </div>
     </footer>
-    <dialog id="movie">
+    <dialog id="movie" aria-labelledby="film-title">
       <div class="dialogbar">
-        <b data-t="A day with Spool|Spool과 함께한 하루"></b
-        ><button class="close" data-a="Close|닫기"><i data-i="x"></i></button>
+        <img src="assets/coil.svg" alt="" width="23" height="27" />
+        <b id="film-title" data-t="A day with Spool|Spool과 함께한 하루">A day with Spool</b>
+        <button id="cc">CC</button>
+        <a href="Spool-Demo.mp4?v=hour" download data-a="Download demo|영상 다운로드"
+          ><i data-i="download"></i
+        ></a>
+        <button class="close" data-a="Close|닫기"><i data-i="x"></i></button>
       </div>
-      <video playsinline controls preload="none" src="Spool-Demo.mp4" poster="assets/poster.jpg"></video>
-      <div class="movie-foot">
-        <span data-t="Spool · English narration|Spool · 영어 내레이션"></span><button id="cc">CC</button
-        ><a href="Spool-Demo.mp4" download data-a="Download demo|영상 다운로드"><i data-i="download"></i></a>
+      <video
+        playsinline
+        controls
+        preload="none"
+        src="Spool-Demo.mp4?v=hour"
+        poster="assets/poster.jpg?v=hour"
+        data-a="Spool demo, narrated in English|Spool 소개 영상, 영어 내레이션"
+      ></video>
+      <p id="subtitle"></p>
+      <div class="transport">
+        <button id="toggle" data-a="Play|재생"><i data-i="play"></i></button>
+        <span id="playhead">0:00</span>
+        <input
+          type="range"
+          id="seek"
+          data-a="Video position|재생 위치"
+          min="0"
+          max="60"
+          step="0.1"
+          value="0"
+        />
+        <span>1:00</span>
+        <button id="mute" data-a="Mute|음소거"><i data-i="sound"></i></button>
+        <button id="full" data-a="Full screen|전체 화면"><i data-i="expand"></i></button>
+      </div>
+      <div class="reels" role="group" data-a="Film chapters|영상 목차">
+        <button data-start="0"><small>0:00</small><span data-t="Start|시작">Start</span></button>
+        <button data-start="14.7">
+          <small>0:15</small><span data-t="Tracking|자동 기록">Tracking</span>
+        </button>
+        <button data-start="23.96"><small>0:24</small><span data-t="Focus|집중">Focus</span></button>
+        <button data-start="33.83"><small>0:34</small><span data-t="Review|미분류">Review</span></button>
+        <button data-start="38.8"><small>0:39</small><span data-t="Recap|돌아보기">Recap</span></button>
+        <button data-start="45.68"><small>0:46</small><span data-t="Privacy|개인정보">Privacy</span></button>
       </div>
     </dialog>
-    <dialog id="viewer">
+    <dialog id="viewer" aria-labelledby="screen-title">
       <div class="dialogbar">
-        <b></b><button class="close" data-a="Close|닫기"><i data-i="x"></i></button>
+        <b id="screen-title"></b>
+        <div class="viewer-nav">
+          <button id="back-screen" data-a="Previous screen|이전 화면"><i data-i="right"></i></button
+          ><span></span>
+          <button id="next-screen" data-a="Next screen|다음 화면"><i data-i="right"></i></button>
+        </div>
+        <button class="close" data-a="Close|닫기"><i data-i="x"></i></button>
       </div>
       <img alt="" />
+      <p id="viewer-note" aria-live="polite"></p>
     </dialog>
-    <script src="app.js"></script>
-    <script src="tour.js"></script>
+    <script src="app.js?v=hour"></script>
+    <script src="tour.js?v=hour"></script>
   </body>
 </html>

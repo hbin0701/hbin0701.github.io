@@ -22,7 +22,7 @@
       const mark = document.createElementNS("http://www.w3.org/2000/svg", "rect");
       const hero = svg === clock;
       const length = hero ? (i % 5 === 0 ? 40 : 20) : 40;
-      const color = hero ? (i % 5 === 0 ? "#aaaab0" : "#dedee0") : i >= 17 && i < 30 ? "#aaa" : "#141414";
+      const color = hero ? (i % 5 === 0 ? "#aaaab0" : "#dedee0") : i >= 20 && i < 33 ? "#aaa" : "#141414";
       for (const [key, value] of Object.entries({
         x: radius - width / 2,
         y: 4,
@@ -39,6 +39,7 @@
   }
   ticks(clock, 100, 300, 3.6);
   ticks(dial, 60, 200, 6);
+  tick();
   const segments = Array.from(dial.children);
   let chapter = -1,
     lastProgress = -1,
@@ -57,13 +58,23 @@
       });
     }
     // Keep the same video frame in view as its browser shrinks into the dial.
-    const replay = swap - smooth(p, 0.74, 0.87);
+    const hour = smooth(p, 0.64, 0.98) * 60;
+    const replay = swap - smooth(zoom, 0.3, 1) + smooth(hour, 15, 25) - smooth(hour, 28, 38);
+    const interval = hour < 20 ? "10:00 – 10:20" : hour < 33 ? "10:20 – 10:33" : "10:33 – 11:00";
+    const timeRange = $(".recap-time");
+    if (timeRange.textContent !== interval) timeRange.textContent = interval;
+    const bounds = [0, 0.235, 0.61, 0.98];
+    buttons.forEach((button, i) => {
+      const fill = clamp((p - bounds[i]) / (bounds[i + 1] - bounds[i]));
+      button.style.setProperty("--fill", i === chapter ? 0.12 + 0.88 * fill : fill);
+    });
     const set = (key, v) => visual.style.setProperty("--" + key, v);
     set("slide", -100 * replay + "%");
     set("played", 21 + clamp(p / 0.52) * 64 - 46 * swap + "%");
     set("window-scale", 1 + 0.075 * Math.sin(Math.min(p, 0.5) * 2 * Math.PI) - 0.43 * zoom);
     set("window-opacity", 1 - smooth(zoom, 0.04, 0.58));
     set("crop", 9 * zoom + "%");
+    set("offset", -6 + 3 * zoom + "cqw");
     set("reveal", smooth(zoom, 0.43, 0.94));
     set("dial-scale", 0.84 + 0.16 * zoom);
     set("angle", -18 * (1 - zoom) + "deg");
@@ -71,10 +82,11 @@
     visual.classList.toggle("away", swap >= 0.5);
     visual.classList.toggle("replay-break", replay >= 0.5);
     for (const [i, mark] of segments.entries()) {
-      mark.style.opacity = 0.135 + 0.865 * smooth(p, 0.61 + i * 0.0056, 0.69 + i * 0.0056);
+      const opacity = (0.135 + 0.865 * smooth(hour, i - 1, i + 1)).toFixed(3);
+      if (mark.style.opacity !== opacity) mark.style.opacity = opacity;
     }
     const elapsed =
-      swap < 0.5 ? (p > 0.11 ? "14:59" : "14:58") : "00:0" + Math.min(9, Math.floor((p - 0.23) * 24));
+      swap < 0.5 ? (p > 0.11 ? "19:59" : "19:58") : "00:0" + Math.min(9, Math.floor((p - 0.23) * 24));
     const time = $(".badge time");
     if (time.textContent !== elapsed) time.textContent = elapsed;
   }
