@@ -1,0 +1,67 @@
+1
+00:00:00,321 --> 00:00:05,101
+Spool tracks your time by activity, right in your Mac’s menu bar.
+
+2
+00:00:05,523 --> 00:00:08,890
+Start with your desktop apps, or connect Chrome.
+
+3
+00:00:09,321 --> 00:00:14,275
+Spool groups your open tabs into activities like studying, research, and coding.
+
+4
+00:00:14,697 --> 00:00:18,853
+Watch a lecture, and your study timer starts automatically.
+
+5
+00:00:19,275 --> 00:00:23,706
+A travel video in the same tab? That counts as a break.
+
+6
+00:00:24,138 --> 00:00:28,202
+Ready to code? Jump straight to your editor from the menu bar.
+
+7
+00:00:28,606 --> 00:00:33,477
+Lock the timer to Coding, and reading the documentation counts toward the same task.
+
+8
+00:00:33,890 --> 00:00:36,220
+If Spool’s unsure, you can decide later.
+
+9
+00:00:36,459 --> 00:00:38,440
+It learns from your choices.
+
+10
+00:00:38,880 --> 00:00:41,350
+At the end of the day, open your recap.
+
+11
+00:00:41,620 --> 00:00:45,370
+See what you worked on, and when you switched gears.
+
+12
+00:00:45,790 --> 00:00:48,380
+You can exclude sites or pause anytime.
+
+13
+00:00:48,580 --> 00:00:50,780
+Spool can group your tabs
+
+14
+00:00:50,780 --> 00:00:53,070
+with Apple’s on-device language model.
+
+15
+00:00:53,360 --> 00:00:56,040
+Your activity history stays on your Mac.
+
+16
+00:00:56,440 --> 00:00:57,220
+Spool.
+
+17
+00:00:57,400 --> 00:00:59,660
+See where your time goes.
