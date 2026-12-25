@@ -1,142 +1,130 @@
 "use strict";
 
-// A single native scroll range scrubs all three scenes, including on the way back.
 (() => {
   const tour = $("#tour"),
     pin = $(".pin"),
-    visual = $(".visual");
-  const pages = $$(".copy > div"),
-    buttons = $$(".chapters button");
-  const clock = $(".clock-face"),
-    dial = $(".dial");
-  const scrubbing = matchMedia("(min-height:640px) and (prefers-reduced-motion:no-preference)");
-  const arrival = [0, 0.415, 0.995];
-  const clamp = (x) => Math.min(1, Math.max(0, x));
-  function smooth(value, a, b) {
-    const u = clamp((value - a) / (b - a));
-    return u * u * (3 - 2 * u);
+    visual = $(".visual"),
+    pages = $$(".copy > div"),
+    buttons = $$(".chapters button"),
+    recap = $(".recap"),
+    clock = $(".clock-face");
+  const motion = matchMedia("(min-height:640px) and (prefers-reduced-motion:no-preference)");
+  const stops = [0, 0.5, 1];
+  const edges = [0, 0.25, 0.75, 1];
+  const clamp = (value) => Math.min(1, Math.max(0, value));
+
+  // The live menu bar timer and the three recorded moments have independent clocks.
+  const ticks = document.createDocumentFragment();
+  for (let i = 0; i < 100; i++) {
+    const mark = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+    const major = i % 5 === 0;
+    for (const [key, value] of Object.entries({
+      x: 298.2, y: 4, width: 3.6, height: major ? 40 : 20, rx: 1.8,
+      fill: major ? "#aaaab0" : "#dedee0",
+      transform: "rotate(" + i * 3.6 + " 300 300)",
+    })) mark.setAttribute(key, value);
+    ticks.append(mark);
   }
-  function ticks(svg, count, radius, width) {
-    const fragment = document.createDocumentFragment();
-    for (let i = 0; i < count; i++) {
-      const mark = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-      const hero = svg === clock;
-      const length = hero ? (i % 5 === 0 ? 40 : 20) : 40;
-      const color = hero ? (i % 5 === 0 ? "#aaaab0" : "#dedee0") : i >= 20 && i < 33 ? "#aaa" : "#141414";
-      for (const [key, value] of Object.entries({
-        x: radius - width / 2,
-        y: 4,
-        width,
-        height: length,
-        rx: width / 2,
-        fill: color,
-        transform: "rotate(" + (i * 360) / count + " " + radius + " " + radius + ")",
-      }))
-        mark.setAttribute(key, value);
-      fragment.append(mark);
-    }
-    svg.append(fragment);
-  }
-  ticks(clock, 100, 300, 3.6);
-  ticks(dial, 60, 200, 6);
+  clock.append(ticks);
   tick();
-  const segments = Array.from(dial.children);
-  let chapter = -1,
-    lastProgress = -1,
-    queued = false;
-  function scene(p) {
-    if (p === lastProgress) return;
-    lastProgress = p;
-    const swap = smooth(p, 0.14, 0.33),
-      zoom = smooth(p, 0.5, 0.72);
-    const nextChapter = swap < 0.5 ? 0 : zoom < 0.5 ? 1 : 2;
-    if (nextChapter !== chapter) {
-      chapter = nextChapter;
-      buttons.forEach((button, i) => {
-        button.setAttribute("aria-pressed", i === chapter);
-        pages[i].setAttribute("aria-hidden", i !== chapter);
-      });
+
+  let chapter = -1;
+  function selectChapter(i) {
+    if (i === chapter) return;
+    chapter = i;
+    for (const [n, button] of buttons.entries()) {
+      button.setAttribute("aria-pressed", n === i);
+      pages[n].setAttribute("aria-hidden", n !== i);
     }
-    // Keep the same video frame in view as its browser shrinks into the dial.
-    const hour = smooth(p, 0.64, 0.98) * 60;
-    const replay = swap - smooth(zoom, 0.3, 1) + smooth(hour, 15, 25) - smooth(hour, 28, 38);
-    const interval = hour < 20 ? "10:00 – 10:20" : hour < 33 ? "10:20 – 10:33" : "10:33 – 11:00";
-    const timeRange = $(".recap-time");
-    if (timeRange.textContent !== interval) timeRange.textContent = interval;
-    const bounds = [0, 0.235, 0.61, 0.98];
-    buttons.forEach((button, i) => {
-      const fill = clamp((p - bounds[i]) / (bounds[i + 1] - bounds[i]));
-      button.style.setProperty("--fill", i === chapter ? 0.12 + 0.88 * fill : fill);
-    });
-    const set = (key, v) => visual.style.setProperty("--" + key, v);
-    set("slide", -100 * replay + "%");
-    set("played", 21 + clamp(p / 0.52) * 64 - 46 * swap + "%");
-    set("window-scale", 1 + 0.075 * Math.sin(Math.min(p, 0.5) * 2 * Math.PI) - 0.43 * zoom);
-    set("window-opacity", 1 - smooth(zoom, 0.04, 0.58));
-    set("crop", 9 * zoom + "%");
-    set("offset", -6 + 3 * zoom + "cqw");
-    set("reveal", smooth(zoom, 0.43, 0.94));
-    set("dial-scale", 0.84 + 0.16 * zoom);
-    set("angle", -18 * (1 - zoom) + "deg");
-    set("label", smooth(zoom, 0.79, 0.99));
-    visual.classList.toggle("away", swap >= 0.5);
-    visual.classList.toggle("replay-break", replay >= 0.5);
-    for (const [i, mark] of segments.entries()) {
-      const opacity = (0.135 + 0.865 * smooth(hour, i - 1, i + 1)).toFixed(3);
-      if (mark.style.opacity !== opacity) mark.style.opacity = opacity;
-    }
-    const elapsed =
-      swap < 0.5 ? (p > 0.11 ? "19:59" : "19:58") : "00:0" + Math.min(9, Math.floor((p - 0.23) * 24));
-    const time = $(".badge time");
-    if (time.textContent !== elapsed) time.textContent = elapsed;
+    visual.classList.toggle("away", i > 0);
+    visual.classList.toggle("summary", i === 2);
+    recap.inert = i !== 2;
   }
 
-  const hero = $(".hero"),
-    above = $(".stage");
-  const reveals = $$(".feature-grid figure,.control .wrap,.closing");
-  function update() {
-    queued = false;
-    if (!scrubbing.matches) return;
-    const vh = pin.offsetHeight,
-      box = tour.getBoundingClientRect();
-    const progress = clamp(-box.top / (box.height - vh));
-    const outgoing = smooth(-hero.getBoundingClientRect().top, 0, hero.offsetHeight);
-    const entries = reveals.map((el) =>
-      smooth(innerHeight - el.getBoundingClientRect().top, 0, innerHeight * 0.56),
-    );
-    above.style.setProperty("--zoom", 1 + 0.13 * outgoing);
-    above.style.setProperty("--turn", 18 * outgoing + "deg");
-    above.style.setProperty("--lift", -36 * outgoing + "px");
-    visual.style.setProperty("--arrival", 0.78 + 0.22 * smooth(box.top, vh, 0));
-    scene(progress);
-    reveals.forEach((el, i) => {
-      el.style.setProperty("--rise", 36 * (1 - entries[i]) + "px");
-      el.style.setProperty("--appear", 0.945 + 0.055 * entries[i]);
-    });
+  // Only the progress line follows the scroll position pixel for pixel. A wheel
+  // notch can change chapters, but can't throw the contents across the window.
+  let start = 0, range = 0, frame = 0, lastProgress = -1;
+  let destination = null;
+  const fills = $$(".chapters .fill");
+  function paint() {
+    frame = 0;
+    if (!range) return;
+    const y = scrollY;
+    if (destination !== null && Math.abs(y - destination) > 1) return;
+    destination = null;
+    const p = clamp((y - start) / range);
+    if (lastProgress === p) return;
+    lastProgress = p;
+    // A small deadband keeps trackpad noise from toggling the same boundary.
+    const first = edges[1] + (chapter === 0 ? 0.015 : -0.015);
+    const second = edges[2] + (chapter === 2 ? -0.015 : 0.015);
+    selectChapter(p < first ? 0 : p < second ? 1 : 2);
+    progressLine(p);
   }
-  function schedule() {
-    if (queued || !scrubbing.matches) return;
-    queued = true;
-    requestAnimationFrame(update);
+  function progressLine(p) {
+    for (let i = 0; i < fills.length; i++) {
+      const fraction = clamp((p - edges[i]) / (edges[i + 1] - edges[i]));
+      const scale = i < chapter ? 1 : i > chapter ? 0 : 0.15 + 0.85 * fraction;
+      const transform = "scaleX(" + scale.toFixed(4) + ")";
+      if (fills[i].style.transform !== transform) fills[i].style.transform = transform;
+    }
   }
-  buttons.forEach((button, i) =>
+  function queue() {
+    if (!frame && range) frame = requestAnimationFrame(paint);
+  }
+  function cancelJump() {
+    if (destination === null) return;
+    destination = null;
+    lastProgress = -1;
+    queue();
+  }
+
+  // Read geometry after layout changes only. No wheel interception or custom inertia.
+  function measure() {
+    start = scrollY + tour.getBoundingClientRect().top;
+    range = Math.max(0, tour.offsetHeight - pin.offsetHeight);
+    lastProgress = -1;
+    queue();
+  }
+  function setMode() {
+    cancelJump();
+    const pinned = tour.classList.contains("pinned");
+    const oldTop = tour.getBoundingClientRect().top;
+    const oldEnd = oldTop + tour.offsetHeight;
+    const wasInside = oldTop <= 0 && oldEnd >= pin.offsetHeight - 1;
+    tour.classList.toggle("pinned", motion.matches);
+    measure();
+    // Keep the visible section when the user toggles Reduce Motion.
+    if (pinned !== motion.matches && chapter >= 0) {
+      if (oldEnd <= 0) {
+        scrollBy({ top: tour.getBoundingClientRect().bottom - oldEnd, behavior: "instant" });
+      } else if (wasInside) {
+        scrollTo({ top: start + stops[chapter] * range, behavior: "instant" });
+      }
+    }
+    if (!range) fills.forEach((fill) => fill.style.removeProperty("transform"));
+    if (chapter < 0) selectChapter(0);
+  }
+  buttons.forEach((button, i) => {
     button.addEventListener("click", () => {
-      if (!scrubbing.matches) return scene(arrival[i]);
-      const range = tour.offsetHeight - pin.offsetHeight;
-      window.scrollTo({
-        top: scrollY + tour.getBoundingClientRect().top + arrival[i] * range,
-        behavior: "smooth",
-      });
-    }),
-  );
-  scrubbing.addEventListener("change", () => {
-    if (!scrubbing.matches) scene(arrival[chapter]);
-    else schedule();
+      selectChapter(i);
+      if (!range) return;
+      // While pinned, move the invisible scroll position and animate the scene
+      // directly. A jump from chapter 3 to 1 never plays chapter 2 on the way.
+      const inside = scrollY >= start - 1 && scrollY <= start + range + 1;
+      const top = start + stops[i] * range;
+      destination = inside ? null : top;
+      progressLine(stops[i]);
+      scrollTo({ top, behavior: inside ? "instant" : "smooth" });
+      queue();
+    });
   });
-  window.addEventListener("scroll", schedule, { passive: true });
-  window.addEventListener("resize", schedule);
-  window.addEventListener("pageshow", schedule);
-  new ResizeObserver(schedule).observe(hero);
-  scene(0);
-  schedule();
+  motion.addEventListener("change", setMode);
+  addEventListener("scroll", queue, { passive: true });
+  for (const type of ["wheel", "touchstart", "keydown", "scrollend"])
+    addEventListener(type, cancelJump, { passive: true });
+  addEventListener("pageshow", measure);
+  const observer = new ResizeObserver(measure);
+  for (const node of [$(".hero"), tour, pin]) observer.observe(node);
+  setMode();
 })();

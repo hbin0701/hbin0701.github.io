@@ -16,11 +16,11 @@
       property="og:description"
       content="A Mac menu bar timer that tracks activities across apps and tabs. Watch the one-minute demo or try the Mac beta."
     />
-    <meta property="og:image" content="https://hbin0701.github.io/spool/assets/poster.jpg?v=b33" />
+    <meta property="og:image" content="https://hbin0701.github.io/spool/assets/poster.jpg?v=flow1" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="icons/Spool.png?v=b33" />
-    <link rel="stylesheet" href="style.css?v=b33" />
+    <link rel="icon" href="icons/Spool.png?v=flow1" />
+    <link rel="stylesheet" href="style.css?v=flow1" />
   </head>
   <body>
     <a class="skip" href="#features" data-t="Features|기능 소개">Features</a>
@@ -69,7 +69,13 @@
           <svg class="clock-face" aria-hidden="true" viewBox="0 0 600 600"></svg>
           <div class="example">
             <div class="mini">
-              <img src="assets/mark.svg" width="16" height="16" alt="" /><b id="mini-name"></b><span id="mini-time"></span>
+              <svg class="minute" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.6" fill="none" opacity=".3" />
+                <circle id="seconds" cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6" pathLength="60" stroke-dasharray="60" transform="rotate(-90 8 8)" />
+                <circle cx="8" cy="8" r="2.25" fill="currentColor" />
+              </svg>
+              <i data-i="lock"></i><img src="assets/mark.svg" width="16" height="16" alt="" />
+              <b id="mini-time"></b><span id="mini-name"></span>
             </div>
             <div id="widget">
               <div class="readout">
@@ -146,13 +152,13 @@
             <div class="narrative">
               <div class="chapters" role="group" data-a="Tour chapters|둘러보기">
                 <button data-page="0" aria-pressed="true" data-a="Study|공부">
-                  <small>01</small><span data-t="Study|공부">Study</span>
+                  <small>01</small><span data-t="Study|공부">Study</span><i class="fill" aria-hidden="true"></i>
                 </button>
                 <button data-page="1" aria-pressed="false" data-a="Break|휴식">
-                  <small>02</small><span data-t="Break|휴식">Break</span>
+                  <small>02</small><span data-t="Break|휴식">Break</span><i class="fill" aria-hidden="true"></i>
                 </button>
                 <button data-page="2" aria-pressed="false" data-a="Day recap|하루 돌아보기">
-                  <small>03</small><span data-t="Recap|돌아보기">Recap</span>
+                  <small>03</small><span data-t="Recap|돌아보기">Recap</span><i class="fill" aria-hidden="true"></i>
                 </button>
               </div>
               <div class="copy">
@@ -163,11 +169,8 @@
                       >Two activities.</em
                     >
                   </h3>
-                  <p
-                    data-t="At 10:00, you start a lecture. Spool counts it as study time. Then you switch videos in the same tab.|오전 10시, 강의를 틀면 공부 시간이 쌓여요. 같은 탭에서 다른 영상으로 바꾸면 어떻게 될까요?"
-                  >
-                    At 10:00, you start a lecture. Spool counts it as study time. Then you switch videos in
-                    the same tab.
+                  <p data-t="You’re watching a linear algebra lecture. Spool is counting study time. What happens when you play something else in the same tab?|선형대수 강의를 보는 동안 공부 시간이 쌓여요. 같은 탭에서 다른 영상을 틀면 어떻게 될까요?">
+                    You’re watching a linear algebra lecture. Spool is counting study time. What happens when you play something else in the same tab?
                   </p>
                 </div>
                 <div>
@@ -177,11 +180,8 @@
                       >to Kyoto.</em
                     >
                   </h3>
-                  <p
-                    data-t="At 10:20, you take a walk through Kyoto on YouTube. Spool switches to Break, then back to Study when you return.|10시 20분, 교토 산책 영상을 보는 동안은 휴식으로 기록해요. 강의로 돌아가면 다시 공부 시간이 쌓여요."
-                  >
-                    At 10:20, you take a walk through Kyoto on YouTube. Spool switches to Break, then back to
-                    Study when you return.
+                  <p data-t="At 10:15 you switch to a walking tour of Kyoto. Spool records a break until you return to the lecture at 10:24.|10시 15분, 교토 산책 영상을 틀었어요. 10시 24분에 강의로 돌아올 때까지는 휴식으로 기록돼요.">
+                    At 10:15 you switch to a walking tour of Kyoto. Spool records a break until you return to the lecture at 10:24.
                   </p>
                 </div>
                 <div>
@@ -191,11 +191,8 @@
                       >in review.</em
                     >
                   </h3>
-                  <p
-                    data-t="You studied for 47 minutes and took a 13‑minute break. Open any hour in Day recap to see the tabs behind it.|한 시간 동안 공부한 시간은 47분, 쉬는 시간은 13분이었어요. 하루 돌아보기에서 시간대를 누르면 어떤 탭을 봤는지도 알 수 있어요."
-                  >
-                    You studied for 47 minutes and took a 13‑minute break. Open any hour in Day recap to see
-                    the tabs behind it.
+                  <p data-t="One hour on YouTube. 51 minutes of study, 9 minutes of rest. Open the recap to see exactly when you switched videos.|유튜브에서 보낸 한 시간 중 공부는 51분, 휴식은 9분이었어요. 돌아보기 화면을 누르면 영상을 바꾼 시각도 볼 수 있어요.">
+                    One hour on YouTube. 51 minutes of study, 9 minutes of rest. Open the recap to see exactly when you switched videos.
                   </p>
                 </div>
               </div>
@@ -203,27 +200,32 @@
                 ><span data-t="All features|전체 기능">All features</span><i data-i="down"></i
               ></a>
             </div>
-            <div class="visual" aria-hidden="true">
-              <div class="window">
-                <div class="address"><span></span>youtube.com</div>
+            <div class="visual">
+              <div class="window" aria-hidden="true">
+                <div class="address">
+                  <span></span><i data-i="right"></i><i data-i="right"></i>
+                  <b>youtube.com</b>
+                </div>
                 <div class="reel">
                   <img src="assets/lecture.png" alt="" /><img src="assets/kyoto.png" alt="" />
                 </div>
                 <div class="player">
                   <i data-i="pause"></i>
-                  <b data-t="Linear Algebra Lecture 1|선형대수학 1강">Linear Algebra Lecture 1</b>
-                  <b data-t="A walk through Kyoto|교토 산책">A walk through Kyoto</b><span></span>
+                  <div class="titles">
+                    <b data-t="Linear Algebra Lecture 1|선형대수학 1강">Linear Algebra Lecture 1</b>
+                    <b data-t="A walk through Kyoto|교토 산책">A walk through Kyoto</b>
+                  </div>
+                  <span></span>
                 </div>
                 <div class="badge">
-                  <i></i><span data-t="Study|공부">Study</span><span data-t="Break|휴식">Break</span
-                  ><time>19:58</time>
+                  <div><i></i><span data-t="Study|공부">Study</span><time>14:58</time></div>
+                  <div><i></i><span data-t="Break|휴식">Break</span><time>00:04</time></div>
                 </div>
               </div>
-              <div class="recap">
-                <svg class="dial" viewBox="0 0 400 400"></svg>
-                <span class="recap-time">10:00 – 10:20</span>
-                <strong data-t="Study|공부">Study</strong><strong data-t="Break|휴식">Break</strong>
-              </div>
+              <button class="recap" inert data-a="View the two tab switches in Day recap|하루 돌아보기에서 영상을 바꾼 시각 보기">
+                <img id="recap-screen" alt="" />
+                <i data-i="expand"></i>
+              </button>
             </div>
           </div>
         </div>
@@ -284,7 +286,7 @@
       </section>
       <section class="wrap split install" id="install" aria-labelledby="install-title">
         <div>
-          <img class="app-icon" alt="" src="icons/Spool.png?v=b33" width="86" height="86" />
+          <img class="app-icon" alt="" src="icons/Spool.png?v=flow1" width="86" height="86" />
           <h2 id="install-title" data-t="Spool for Mac|Mac용 Spool">Spool for Mac</h2>
           <p class="compat" data-t="Beta 0.9.2 (33) · macOS 14 or later|베타 0.9.2 (33) · macOS 14 이상">
             Beta 0.9.2 (33) · macOS 14 or later
@@ -294,10 +296,9 @@
           </p>
           <p
             class="caution"
-            data-t="Apple hasn’t notarized this beta. It lacks a Developer ID signature, so macOS may block the first launch.|이 베타 버전은 Apple의 Developer ID 서명과 공증을 받지 않아 처음 열 때 macOS에서 실행을 차단할 수 있어요."
+            data-t="Expect an extra approval on first launch. This beta has no Developer ID signature or Apple notarization. See step 2.|이 베타는 개발자 ID 서명과 Apple 공증을 받지 않았어요. 처음 실행할 때 별도 승인이 필요할 수 있으니 설치 방법 2단계를 확인하세요."
           >
-            Apple hasn’t notarized this beta. It lacks a Developer ID signature, so macOS may block the first
-            launch.
+            Expect an extra approval on first launch. This beta has no Developer ID signature or Apple notarization. See step 2.
           </p>
           <a
             class="play download-beta"
@@ -305,7 +306,7 @@
             href="https://hbin0701.github.io/spool/Spool-0.9.2-beta.33.dmg"
           >
             <i data-i="download"></i><span data-t="Download beta|베타 다운로드">Download beta</span
-            ><small>DMG</small>
+            ><small>DMG · 7 MB</small>
           </a>
           <details class="checksum">
             <summary data-t="Verify download|파일 확인하기">Verify download</summary>
@@ -331,44 +332,25 @@
           <h3 data-t="How to install|설치 방법">How to install</h3>
           <ol>
             <li>
-              <h4 data-t="Open the disk image|다운로드한 파일 열기">Open the disk image</h4>
-              <p
-                data-t="Double-click the .dmg in Downloads. Drag Spool to the Applications folder in the window that opens.|다운로드 폴더에서 .dmg 파일을 더블 클릭하세요. 창이 열리면 Spool을 응용 프로그램 폴더로 드래그하세요."
-              >
-                Double-click the .dmg in Downloads. Drag Spool to the Applications folder in the window that
-                opens.
+              <h4 data-t="Drag Spool to Applications|응용 프로그램 폴더로 옮기기">Drag Spool to Applications</h4>
+              <p data-t="Double-click the .dmg in Downloads, then drag Spool onto the Applications folder in the same window.|다운로드 폴더에서 .dmg 파일을 더블 클릭한 뒤, 열린 창에서 Spool을 응용 프로그램 폴더로 드래그하세요.">
+                Double-click the .dmg in Downloads, then drag Spool onto the Applications folder in the same window.
               </p>
             </li>
             <li>
-              <h4 data-t="Open Spool from Applications|응용 프로그램에서 Spool 열기">
-                Open Spool from Applications
-              </h4>
-              <p
-                data-t="If macOS can’t verify the developer, dismiss the alert. Only if you trust this download, go to System Settings → Privacy &amp; Security, find Spool and choose Open Anyway.|개발자를 확인할 수 없다는 알림이 뜨면 닫으세요. 이 파일을 신뢰하는 경우에만 시스템 설정 → 개인정보 보호 및 보안에서 Spool 옆의 ‘그래도 열기’를 선택하세요."
-              >
-                If macOS can’t verify the developer, dismiss the alert. Only if you trust this download, go to
-                System Settings → Privacy &amp; Security, find Spool and choose Open Anyway.
+              <h4 data-t="Open Spool from Applications|응용 프로그램에서 Spool 열기">Open Spool from Applications</h4>
+              <p data-t="If macOS can’t verify the developer, close the alert. Only if you trust this copy, go to System Settings → Privacy &amp; Security, find Spool and choose Open Anyway. Confirm when prompted.|개발자를 확인할 수 없다는 알림이 뜨면 닫으세요. 이 파일을 신뢰하는 경우에만 시스템 설정 → 개인정보 보호 및 보안에서 Spool 옆의 ‘그래도 열기’를 누르고 실행을 확인하세요.">
+                If macOS can’t verify the developer, close the alert. Only if you trust this copy, go to System Settings → Privacy &amp; Security, find Spool and choose Open Anyway. Confirm when prompted.
               </p>
               <p>
-                <span
-                  data-t="If macOS reports damage or malware, stop and delete the file.|손상된 파일이거나 악성 소프트웨어라는 경고가 뜨면 열지 말고 삭제하세요."
-                  >If macOS reports damage or malware, stop and delete the file.</span
-                >
-                <a
-                  id="gatekeeper"
-                  href="https://support.apple.com/en-us/102445"
-                  data-t="Apple’s guide ↗|Apple 안내 ↗"
-                  >Apple’s guide ↗</a
-                >
+                <span data-t="If the alert mentions damage or malware, stop and delete the file.|파일 손상이나 악성 소프트웨어 경고가 뜨면 열지 말고 삭제하세요.">If the alert mentions damage or malware, stop and delete the file.</span>
+                <a id="gatekeeper" href="https://support.apple.com/en-us/102445" data-t="Apple’s guide ↗|Apple 안내 ↗">Apple’s guide ↗</a>
               </p>
             </li>
             <li>
-              <h4 data-t="Look in the menu bar|메뉴 막대에서 시작하기">Look in the menu bar</h4>
-              <p
-                data-t="Start with Mac apps or connect Chrome for tab tracking. The timer lives at the top of your screen.|Mac 앱만으로 시작하거나 Chrome을 연결해 탭별로 기록하세요. 타이머는 화면 위쪽 메뉴 막대에 있어요."
-              >
-                Start with Mac apps or connect Chrome for tab tracking. The timer lives at the top of your
-                screen.
+              <h4 data-t="Choose what to track|기록할 항목 선택하기">Choose what to track</h4>
+              <p data-t="Start with Mac apps, or connect Chrome and allow Automation for individual tabs. Look for the timer in your menu bar.|Mac 앱만으로 시작해도 돼요. 탭별로 기록하려면 Chrome을 연결하고 자동화 권한을 허용하세요. 타이머는 화면 위쪽 메뉴 막대에 있어요.">
+                Start with Mac apps, or connect Chrome and allow Automation for individual tabs. Look for the timer in your menu bar.
               </p>
             </li>
           </ol>
@@ -394,7 +376,7 @@
     <footer>
       <div class="wrap">
         <a href="#top" class="brand"><img src="assets/wordmark-white.svg" width="102" height="35" alt="Spool" /></a
-        ><a href="Spool-Demo.mp4?v=b33" download
+        ><a href="Spool-Demo.mp4?v=flow1" download
           ><span data-t="Download demo|영상 다운로드">Download demo</span> <i data-i="download"></i
         ></a>
       </div>
@@ -404,7 +386,7 @@
         <img src="assets/mark.svg" alt="" width="23" height="23" />
         <b id="film-title" data-t="A day with Spool|Spool과 함께한 하루">A day with Spool</b>
         <button id="cc">CC</button>
-        <a href="Spool-Demo.mp4?v=b33" download data-a="Download demo|영상 다운로드"
+        <a href="Spool-Demo.mp4?v=flow1" download data-a="Download demo|영상 다운로드"
           ><i data-i="download"></i
         ></a>
         <button class="close" data-a="Close|닫기"><i data-i="x"></i></button>
@@ -413,8 +395,8 @@
         playsinline
         controls
         preload="none"
-        src="Spool-Demo.mp4?v=b33"
-        poster="assets/poster.jpg?v=b33"
+        src="Spool-Demo.mp4?v=flow1"
+        poster="assets/poster.jpg?v=flow1"
         data-a="Spool demo, narrated in English|Spool 소개 영상, 영어 내레이션"
       ></video>
       <p id="subtitle"></p>
@@ -458,7 +440,7 @@
       <img alt="" />
       <p id="viewer-note" aria-live="polite"></p>
     </dialog>
-    <script src="app.js?v=b33"></script>
-    <script src="tour.js?v=b33"></script>
+    <script src="app.js?v=flow1"></script>
+    <script src="tour.js?v=flow1"></script>
   </body>
 </html>

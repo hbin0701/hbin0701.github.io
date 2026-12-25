@@ -258,6 +258,9 @@ function positionFigure() {
   }
 }
 slim.addEventListener("change", positionFigure);
+function screenshot(key) {
+  return "assets/" + (ko ? "ko" : "en") + "-" + key + ".webp?v=b33";
+}
 function flip(n) {
   const [, original, title, , line] = features[current];
   const album = [[original, line], ...albums[current]];
@@ -266,7 +269,7 @@ function flip(n) {
   const screen = $("#screen");
   $("#gallery").hidden = album.length === 1;
   $("#position").textContent = frame + 1 + " / " + album.length;
-  screen.src = "assets/" + (ko ? "ko" : "en") + "-" + key + ".webp?v=b33";
+  screen.src = screenshot(key);
   screen.alt = tr(title) + " — " + tr(caption);
   $("#fig").textContent = tr(caption);
   $("#zoom").setAttribute("aria-label", t("Enlarge ", "크게 보기 · ") + tr(title));
@@ -293,9 +296,24 @@ function select(i, go = false) {
   if (go) (slim.matches ? $$(".step")[i] : $("#features")).scrollIntoView({ block: "start" });
 }
 const viewer = $("#viewer");
+// A tour close-up has its own selection so it won't move the features below.
+let tourFrame = null;
 function previewScreen(delta = 0) {
-  if (delta) flip(frame + delta);
   const img = viewer.querySelector("img");
+  if (tourFrame !== null) {
+    const i = features.findIndex((feature) => feature[1] === "flow");
+    const album = [["flow", features[i][4]], ...albums[i]];
+    tourFrame = (tourFrame + delta + album.length) % album.length;
+    const [key, caption] = album[tourFrame];
+    img.src = screenshot(key);
+    img.alt = tr(caption);
+    viewer.querySelector("b").textContent = tr(features[i][2]);
+    $(".viewer-nav").hidden = false;
+    $(".viewer-nav span").textContent = tourFrame + 1 + " / " + album.length;
+    $("#viewer-note").textContent = tr(caption);
+    return;
+  }
+  if (delta) flip(frame + delta);
   img.src = $("#screen").src;
   img.alt = $("#screen").alt;
   viewer.querySelector("b").textContent = tr(features[current][2]);
@@ -303,10 +321,13 @@ function previewScreen(delta = 0) {
   $(".viewer-nav span").textContent = $("#position").textContent;
   $("#viewer-note").textContent = $("#fig").textContent;
 }
-$("#zoom").onclick = () => {
+function openViewer(start) {
+  tourFrame = start;
   previewScreen();
   viewer.showModal();
-};
+}
+$("#zoom").onclick = () => openViewer(null);
+$(".recap").onclick = () => openViewer(1);
 $("#back-screen").onclick = () => previewScreen(-1);
 $("#next-screen").onclick = () => previewScreen(1);
 viewer.onkeydown = (event) => {
@@ -320,43 +341,16 @@ $("#assign").onclick = () => select(2, true);
 $("#merge").onclick = () => select(6, true);
 $("#total").onclick = () => select(3, true);
 const acts = [
-  [
-    "Study|공부",
-    "#d4542c",
-    6936,
-    [
-      ["yt", "Linear Algebra Lecture 1|선형대수학 1강"],
-      ["note", "Lecture notes|강의 노트"],
-    ],
-  ],
-  [
-    "Coding|코딩",
-    "#6988bb",
-    4320,
-    [
-      ["code", "Code editor|코드 편집기"],
-      ["globe", "Swift documentation|Swift 문서"],
-    ],
-  ],
-  [
-    "Research|연구",
-    "#b386c9",
-    2520,
-    [
-      ["book", "Attention Is All You Need"],
-      ["globe", "Paper references|참고 문헌"],
-    ],
-  ],
-  [
-    "Break|휴식",
-    "#d58b5b",
-    1320,
-    [
-      ["yt", "A walk through Kyoto|교토 산책"],
-      ["sun", "Kyoto photo walk|교토 여행 사진"],
-    ],
-  ],
-  ["Others|기타", "#9ba2a9", 300, [["tabs", "New tab|새 탭"]]],
+  ["Study|공부", "#709584", 1508, [
+    ["yt", "Linear Algebra Lecture 1|선형대수학 1강", "youtube.com"],
+    ["note", "Lecture notes|강의 노트", "docs.google.com"],
+  ]],
+  ["Coding|코딩", "#b59063", 0, [
+    ["code", "Code editor|코드 편집기", ""],
+    ["globe", "Swift documentation|Swift 문서", "developer.apple.com"],
+  ]],
+  ["Research|연구", "#8576b4", 0, [["book", "Attention Is All You Need", "arxiv.org"]]],
+  ["Break|휴식", "#8296bc", 0, [["yt", "A walk through Kyoto|교토 산책", "youtube.com"]]],
 ];
 let mode = "follow",
   active = 0,
@@ -367,9 +361,13 @@ let mode = "follow",
   last = Date.now();
 const pad = (n) => String(n).padStart(2, "0");
 function short(sec) {
+  if (sec < 60) return sec + t("s", "초");
   let h = Math.floor(sec / 3600),
     m = Math.floor(sec / 60) % 60;
   return (h ? h + t("h ", "시간 ") : "") + (m || !h ? m + t("m", "분") : "");
+}
+function write(node, value) {
+  if (node.textContent !== value) node.textContent = value;
 }
 function tick() {
   const diff = Math.floor((Date.now() - last) / 1000);
@@ -379,7 +377,7 @@ function tick() {
     elapsed += diff;
   }
   const tm =
-    (elapsed >= 3600 ? pad(Math.floor(elapsed / 3600)) + ":" : "") +
+    (elapsed >= 3600 ? Math.floor(elapsed / 3600) + ":" : "") +
     pad(Math.floor(elapsed / 60) % 60) +
     ":" +
     pad(elapsed % 60);
@@ -391,14 +389,17 @@ function tick() {
       marks[hand].classList.add("hand");
     }
   }
-  $("#clock").textContent = $("#mini-time").textContent = tm;
-  $("#total-time").textContent = short(acts.reduce((n, a) => n + a[2], 0));
-  $$(".duration").forEach((n, i) => (n.textContent = short(acts[i][2])));
+  $("#seconds").setAttribute("stroke-dashoffset", 60 - (elapsed % 60));
+  write($("#clock"), mode === "pause" ? "00:00" : tm);
+  write($("#mini-time"), tm);
+  write($("#total-time"), short(acts.reduce((n, a) => n + a[2], 0)));
+  $$(".duration").forEach((n, i) => write(n, short(acts[i][2])));
 }
 function reflect() {
   const name = mode === "pause" ? t("Paused", "일시 정지") : tr(acts[active][0]);
   $("#now-name").textContent = $("#mini-name").textContent = name;
   $(".example").style.setProperty("--col", mode === "pause" ? "#8c978e" : acts[active][1]);
+  $(".mini").dataset.status = mode;
   $("#locked").hidden = mode !== "lock";
   $("[data-mode=lock] span").textContent =
     mode === "lock" ? t("Unlock", "고정 해제") : t("Lock slot", "활동 고정");
@@ -443,6 +444,7 @@ $$("#mode button").forEach(
   (b) =>
     (b.onclick = () => {
       tick();
+      if (mode === "pause" && b.dataset.mode !== "pause") elapsed = 0;
       mode = mode === "lock" && b.dataset.mode === "lock" ? "follow" : b.dataset.mode;
       if (mode === "follow") follow();
       reflect();
@@ -476,15 +478,18 @@ function buildTimer() {
         (i + 1) +
         '">' +
         tr(name) +
-        '<span class="duration"></span>' +
+        '<span class="tab-count">' + tabs.length + '</span>' +
         glyph("right") +
+        '<span class="duration"></span>' +
         '</button><div id="child' +
         i +
         '" class="children"><div>' +
         tabs
           .map(
-            ([ic, title]) =>
-              '<button class="tab">' + glyph(ic) + (title.includes("|") ? tr(title) : title) + "</button>",
+            ([ic, title, site]) =>
+              '<button class="tab">' + glyph(ic) + '<span>' +
+              (title.includes("|") ? tr(title) : title) +
+              (site ? '<small>' + site + '</small>' : '') + '</span></button>',
           )
           .join("") +
         "</div></div></div>",
@@ -659,6 +664,7 @@ function language() {
     "https://support.apple.com/en-us/102445",
     "https://support.apple.com/ko-kr/102445",
   );
+  $("#recap-screen").src = screenshot("flow");
   $("#lang span").textContent = t("한국어", "English");
   $(".feature-grid").append(figure);
   $("#steps").innerHTML = features
@@ -684,7 +690,14 @@ function language() {
           b.setAttribute("aria-expanded", !open);
           b.nextElementSibling.hidden = open;
           positionFigure();
-        } else select(i, slim.matches);
+        } else if (slim.matches) {
+          const before = b.getBoundingClientRect().top;
+          select(i);
+          const shift = b.getBoundingClientRect().top - before;
+          if (Math.abs(shift) > 1) scrollBy({ top: shift, behavior: "instant" });
+          if (before > innerHeight * 0.68)
+            b.scrollIntoView({ block: "center", behavior: reduced.matches ? "instant" : "smooth" });
+        } else select(i);
       }),
   );
   $("#answers").innerHTML = faq
