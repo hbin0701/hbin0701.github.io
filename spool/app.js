@@ -266,7 +266,7 @@ function flip(n) {
   const screen = $("#screen");
   $("#gallery").hidden = album.length === 1;
   $("#position").textContent = frame + 1 + " / " + album.length;
-  screen.src = "assets/" + (ko ? "ko" : "en") + "-" + key + ".webp";
+  screen.src = "assets/" + (ko ? "ko" : "en") + "-" + key + ".webp?v=b33";
   screen.alt = tr(title) + " — " + tr(caption);
   $("#fig").textContent = tr(caption);
   $("#zoom").setAttribute("aria-label", t("Enlarge ", "크게 보기 · ") + tr(title));

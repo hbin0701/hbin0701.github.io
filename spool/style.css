@@ -188,7 +188,6 @@ footer .wrap,
 .mini b {
   font-weight: 560;
 }
-.pulse,
 .dot {
   display: inline-block;
   width: 9px;
@@ -196,9 +195,6 @@ footer .wrap,
   border-radius: 100%;
   background: var(--col, #797979);
   flex: none;
-}
-.pulse {
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--col) 14%, transparent);
 }
 #widget {
   position: relative;
@@ -1022,8 +1018,8 @@ nav {
   gap: 6px;
 }
 .brand img {
-  width: 33px;
-  height: 38px;
+  width: 102px;
+  height: auto;
 }
 .links {
   font-weight: 510;
@@ -1160,7 +1156,7 @@ h1 em {
     0 0 0 1px #0001;
 }
 footer .brand img {
-  filter: invert(1);
+  width: 90px;
 }
 /* Three reversible chapters, with native scroll and a static layout for short viewports. */
 #tour {
@@ -1602,7 +1598,7 @@ footer .brand {
     font-size: 22px;
   }
   .brand img {
-    width: 28px;
+    width: 84px;
   }
   .links {
     gap: 19px;
@@ -1788,6 +1784,9 @@ footer .brand {
   .play {
     padding: 0 13px;
   }
+  .pitch .play small {
+    display: none;
+  }
   #mode button {
     font-size: 10px;
   }
@@ -1810,7 +1809,7 @@ footer .brand {
 }
 .app-icon {
   display: block;
-  margin: 0 0 24px -8px;
+  margin: 0 0 24px;
 }
 .install h2 {
   margin-bottom: 16px;
